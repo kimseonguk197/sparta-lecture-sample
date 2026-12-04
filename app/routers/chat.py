@@ -9,14 +9,6 @@ from app.ai.llm_use.llm_calling_langchain import generate_response_langchain
 router = APIRouter(prefix="/chats", tags=["chat"])
 
 
-def _save_chat(db: Session, member_id: int, request: str, response: str) -> models.Chat:
-    chat_record = models.Chat(member_id=member_id, request=request, response=response)
-    db.add(chat_record)
-    db.commit()
-    db.refresh(chat_record)
-    return chat_record
-
-
 @router.post("/vector", response_model=schemas.ChatResponse, status_code=status.HTTP_201_CREATED)
 def create_chat(
     body: schemas.ChatRequest,
@@ -39,3 +31,11 @@ def create_chat_rdb(
     context = search_policy_rdb(body.message)
     response_text = generate_response_langchain(body.message, context)
     return _save_chat(db, current_member.id, body.message, response_text)
+
+
+def _save_chat(db: Session, member_id: int, request: str, response: str) -> models.Chat:
+    chat_record = models.Chat(member_id=member_id, request=request, response=response)
+    db.add(chat_record)
+    db.commit()
+    db.refresh(chat_record)
+    return chat_record
