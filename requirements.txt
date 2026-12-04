@@ -14,8 +14,4 @@ pgvector # vector similarity search extension for PostgreSQL
 langchain # LLM orchestration framework, +LangSmith
 langchain-openai  # LangChain + OpenAI integration
 langchain-postgres # LangChain + PostgreSQL vector store
-langchain-text-splitters # LangChain chunking utility
-langchain-community # BM25Retriever 
-# Redis cache
-redis[hiredis] 
 numpy
